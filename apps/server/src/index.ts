@@ -55,6 +55,60 @@ app.get(
   }
 );
 
+const WitnessSchema = z
+  .array(
+    z
+      .object({
+        id: z.coerce.number().optional(),
+        name: z.string().optional(),
+        license_id: z.coerce.number().optional(),
+        address_street_name: z.string().optional(),
+        ssn: z.string().optional(),
+      })
+      .refine((obj) => Object.values(obj).some((v) => v !== undefined), {
+        message: "Witness must include at least one field",
+      })
+  )
+  .nonempty("At least one witness is required");
+
+app.post("/witness", zValidator("json", WitnessSchema), async (c) => {
+  const data = c.req.valid("json");
+  const witnesses = await Promise.all(
+    data.map((witness) => {
+      return db.query.person.findMany({
+        where: (table, { eq, like, and }) =>
+          and(
+            !!witness.id ? eq(table.id, witness.id) : undefined,
+            !!witness.name ? like(table.name, `%${witness.name}%`) : undefined,
+            !!witness.license_id
+              ? eq(table.licenseId, witness.license_id)
+              : undefined,
+            !!witness.address_street_name
+              ? like(
+                  table.addressStreetName,
+                  `%${witness.address_street_name}%`
+                )
+              : undefined,
+            !!witness.ssn ? eq(table.ssn, witness.ssn) : undefined
+          ),
+        with: {
+          interviews: true,
+          driversLicense: true,
+          income: true,
+          facebookEventCheckins: true,
+          getFitNowMembers: {
+            with: {
+              getFitNowCheckIns: true,
+            },
+          },
+        },
+      });
+    })
+  );
+  const filteredWitnesses = witnesses.filter((witness) => !!witness);
+  return c.json(filteredWitnesses);
+});
+
 serve(
   {
     fetch: app.fetch,
