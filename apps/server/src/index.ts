@@ -162,6 +162,43 @@ app.get(
   }
 );
 
+app.get("/solicitor", async (c) => {
+  const solicitor_drivers_license = await db.query.driversLicense.findMany({
+    where: {
+      carMake: {
+        like: "%Tesla%",
+      },
+      carModel: {
+        like: "%Model S%",
+      },
+      hairColor: {
+        like: "%red%",
+      },
+      height: {
+        gte: 65,
+        lte: 67,
+      },
+      person: {
+        facebookEventCheckins: {
+          eventName: {
+            like: "%SQL Symphony Concert%",
+          },
+        },
+      },
+    },
+    with: {
+      person: {
+        with: {
+          interview: true,
+          income: true,
+          facebookEventCheckins: true,
+        },
+      },
+    },
+  });
+  return c.json(solicitor_drivers_license);
+});
+
 serve(
   {
     fetch: app.fetch,
