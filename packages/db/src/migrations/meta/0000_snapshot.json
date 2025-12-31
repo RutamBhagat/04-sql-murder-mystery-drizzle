@@ -1,0 +1,487 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "prevId": "",
+  "version": "6",
+  "dialect": "sqlite",
+  "tables": {
+    "drivers_license": {
+      "name": "drivers_license",
+      "columns": {
+        "id": {
+          "autoincrement": false,
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "age": {
+          "autoincrement": false,
+          "name": "age",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "height": {
+          "autoincrement": false,
+          "name": "height",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "eye_color": {
+          "autoincrement": false,
+          "name": "eye_color",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hair_color": {
+          "autoincrement": false,
+          "name": "hair_color",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gender": {
+          "autoincrement": false,
+          "name": "gender",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "plate_number": {
+          "autoincrement": false,
+          "name": "plate_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "car_make": {
+          "autoincrement": false,
+          "name": "car_make",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "car_model": {
+          "autoincrement": false,
+          "name": "car_model",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "person": {
+      "name": "person",
+      "columns": {
+        "id": {
+          "autoincrement": false,
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "name": {
+          "autoincrement": false,
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "license_id": {
+          "autoincrement": false,
+          "name": "license_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "address_number": {
+          "autoincrement": false,
+          "name": "address_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "address_street_name": {
+          "autoincrement": false,
+          "name": "address_street_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ssn": {
+          "autoincrement": false,
+          "name": "ssn",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "person_license_id_drivers_license_id_fk": {
+          "name": "person_license_id_drivers_license_id_fk",
+          "tableFrom": "person",
+          "tableTo": "drivers_license",
+          "columnsFrom": [
+            "license_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "person_ssn_income_ssn_fk": {
+          "name": "person_ssn_income_ssn_fk",
+          "tableFrom": "person",
+          "tableTo": "income",
+          "columnsFrom": [
+            "ssn"
+          ],
+          "columnsTo": [
+            "ssn"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "crime_scene_report": {
+      "name": "crime_scene_report",
+      "columns": {
+        "id": {
+          "autoincrement": true,
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "date": {
+          "autoincrement": false,
+          "name": "date",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "type": {
+          "autoincrement": false,
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "description": {
+          "autoincrement": false,
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "city": {
+          "autoincrement": false,
+          "name": "city",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "facebook_event_checkin": {
+      "name": "facebook_event_checkin",
+      "columns": {
+        "person_id": {
+          "autoincrement": false,
+          "name": "person_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_id": {
+          "autoincrement": false,
+          "name": "event_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_name": {
+          "autoincrement": false,
+          "name": "event_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date": {
+          "autoincrement": false,
+          "name": "date",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {
+        "facebook_event_checkin_person_id_event_id_date_pk": {
+          "columns": [
+            "person_id",
+            "event_id",
+            "date"
+          ],
+          "name": "facebook_event_checkin_person_id_event_id_date_pk"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "facebook_event_checkin_person_id_person_id_fk": {
+          "name": "facebook_event_checkin_person_id_person_id_fk",
+          "tableFrom": "facebook_event_checkin",
+          "tableTo": "person",
+          "columnsFrom": [
+            "person_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "get_fit_now_check_in": {
+      "name": "get_fit_now_check_in",
+      "columns": {
+        "membership_id": {
+          "autoincrement": false,
+          "name": "membership_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "check_in_date": {
+          "autoincrement": false,
+          "name": "check_in_date",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "check_in_time": {
+          "autoincrement": false,
+          "name": "check_in_time",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "check_out_time": {
+          "autoincrement": false,
+          "name": "check_out_time",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {
+        "get_fit_now_check_in_membership_id_check_in_date_check_in_time_pk": {
+          "columns": [
+            "membership_id",
+            "check_in_date",
+            "check_in_time"
+          ],
+          "name": "get_fit_now_check_in_membership_id_check_in_date_check_in_time_pk"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "get_fit_now_check_in_membership_id_get_fit_now_member_id_fk": {
+          "name": "get_fit_now_check_in_membership_id_get_fit_now_member_id_fk",
+          "tableFrom": "get_fit_now_check_in",
+          "tableTo": "get_fit_now_member",
+          "columnsFrom": [
+            "membership_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "get_fit_now_member": {
+      "name": "get_fit_now_member",
+      "columns": {
+        "id": {
+          "autoincrement": false,
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "person_id": {
+          "autoincrement": false,
+          "name": "person_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "name": {
+          "autoincrement": false,
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "membership_start_date": {
+          "autoincrement": false,
+          "name": "membership_start_date",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "membership_status": {
+          "autoincrement": false,
+          "name": "membership_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "get_fit_now_member_person_id_person_id_fk": {
+          "name": "get_fit_now_member_person_id_person_id_fk",
+          "tableFrom": "get_fit_now_member",
+          "tableTo": "person",
+          "columnsFrom": [
+            "person_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "income": {
+      "name": "income",
+      "columns": {
+        "ssn": {
+          "autoincrement": false,
+          "name": "ssn",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "annual_income": {
+          "autoincrement": false,
+          "name": "annual_income",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "interview": {
+      "name": "interview",
+      "columns": {
+        "person_id": {
+          "autoincrement": false,
+          "name": "person_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "transcript": {
+          "autoincrement": false,
+          "name": "transcript",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {
+        "interview_person_id_key": {
+          "name": "interview_person_id_key",
+          "columns": [
+            "person_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "interview_person_id_person_id_fk": {
+          "name": "interview_person_id_person_id_fk",
+          "tableFrom": "interview",
+          "tableTo": "person",
+          "columnsFrom": [
+            "person_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "solution": {
+      "name": "solution",
+      "columns": {
+        "user": {
+          "autoincrement": true,
+          "name": "user",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "value": {
+          "autoincrement": false,
+          "name": "value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  }
+}
