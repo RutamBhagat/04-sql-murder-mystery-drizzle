@@ -1,0 +1,615 @@
+{
+  "dialect": "sqlite",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "prevIds": [],
+  "version": "7",
+  "ddl": [
+    {
+      "name": "drivers_license",
+      "entityType": "tables"
+    },
+    {
+      "name": "person",
+      "entityType": "tables"
+    },
+    {
+      "name": "crime_scene_report",
+      "entityType": "tables"
+    },
+    {
+      "name": "facebook_event_checkin",
+      "entityType": "tables"
+    },
+    {
+      "name": "get_fit_now_check_in",
+      "entityType": "tables"
+    },
+    {
+      "name": "get_fit_now_member",
+      "entityType": "tables"
+    },
+    {
+      "name": "income",
+      "entityType": "tables"
+    },
+    {
+      "name": "interview",
+      "entityType": "tables"
+    },
+    {
+      "name": "solution",
+      "entityType": "tables"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "drivers_license"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "person"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "crime_scene_report"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "person_id",
+      "entityType": "columns",
+      "table": "facebook_event_checkin"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "membership_id",
+      "entityType": "columns",
+      "table": "get_fit_now_check_in"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "get_fit_now_member"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "ssn",
+      "entityType": "columns",
+      "table": "income"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "person_id",
+      "entityType": "columns",
+      "table": "interview"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "name": "user",
+      "entityType": "columns",
+      "table": "solution"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "age",
+      "entityType": "columns",
+      "table": "drivers_license"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "name",
+      "entityType": "columns",
+      "table": "person"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "date",
+      "entityType": "columns",
+      "table": "crime_scene_report"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "event_id",
+      "entityType": "columns",
+      "table": "facebook_event_checkin"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "check_in_date",
+      "entityType": "columns",
+      "table": "get_fit_now_check_in"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "person_id",
+      "entityType": "columns",
+      "table": "get_fit_now_member"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "annual_income",
+      "entityType": "columns",
+      "table": "income"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "transcript",
+      "entityType": "columns",
+      "table": "interview"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "value",
+      "entityType": "columns",
+      "table": "solution"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "height",
+      "entityType": "columns",
+      "table": "drivers_license"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "license_id",
+      "entityType": "columns",
+      "table": "person"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "type",
+      "entityType": "columns",
+      "table": "crime_scene_report"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "event_name",
+      "entityType": "columns",
+      "table": "facebook_event_checkin"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "check_in_time",
+      "entityType": "columns",
+      "table": "get_fit_now_check_in"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "name",
+      "entityType": "columns",
+      "table": "get_fit_now_member"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "eye_color",
+      "entityType": "columns",
+      "table": "drivers_license"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "address_number",
+      "entityType": "columns",
+      "table": "person"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "description",
+      "entityType": "columns",
+      "table": "crime_scene_report"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "date",
+      "entityType": "columns",
+      "table": "facebook_event_checkin"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "check_out_time",
+      "entityType": "columns",
+      "table": "get_fit_now_check_in"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "membership_start_date",
+      "entityType": "columns",
+      "table": "get_fit_now_member"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "hair_color",
+      "entityType": "columns",
+      "table": "drivers_license"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "address_street_name",
+      "entityType": "columns",
+      "table": "person"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "city",
+      "entityType": "columns",
+      "table": "crime_scene_report"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "membership_status",
+      "entityType": "columns",
+      "table": "get_fit_now_member"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "gender",
+      "entityType": "columns",
+      "table": "drivers_license"
+    },
+    {
+      "type": "CHAR",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "ssn",
+      "entityType": "columns",
+      "table": "person"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "plate_number",
+      "entityType": "columns",
+      "table": "drivers_license"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "car_make",
+      "entityType": "columns",
+      "table": "drivers_license"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "car_model",
+      "entityType": "columns",
+      "table": "drivers_license"
+    },
+    {
+      "columns": [
+        "license_id"
+      ],
+      "tableTo": "drivers_license",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": true,
+      "name": "fk_person_license_id_drivers_license_id_fk",
+      "entityType": "fks",
+      "table": "person"
+    },
+    {
+      "columns": [
+        "ssn"
+      ],
+      "tableTo": "income",
+      "columnsTo": [
+        "ssn"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": true,
+      "name": "fk_person_ssn_income_ssn_fk",
+      "entityType": "fks",
+      "table": "person"
+    },
+    {
+      "columns": [
+        "person_id"
+      ],
+      "tableTo": "person",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": true,
+      "name": "facebook_event_checkin_person_id_fkey",
+      "entityType": "fks",
+      "table": "facebook_event_checkin"
+    },
+    {
+      "columns": [
+        "membership_id"
+      ],
+      "tableTo": "get_fit_now_member",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": true,
+      "name": "get_fit_now_check_in_membership_id_fkey",
+      "entityType": "fks",
+      "table": "get_fit_now_check_in"
+    },
+    {
+      "columns": [
+        "person_id"
+      ],
+      "tableTo": "person",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": true,
+      "name": "get_fit_now_member_person_id_fkey",
+      "entityType": "fks",
+      "table": "get_fit_now_member"
+    },
+    {
+      "columns": [
+        "person_id"
+      ],
+      "tableTo": "person",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": true,
+      "name": "interview_person_id_fkey",
+      "entityType": "fks",
+      "table": "interview"
+    },
+    {
+      "columns": [
+        "person_id",
+        "event_id",
+        "date"
+      ],
+      "nameExplicit": false,
+      "name": "facebook_event_checkin_pk",
+      "entityType": "pks",
+      "table": "facebook_event_checkin"
+    },
+    {
+      "columns": [
+        "membership_id",
+        "check_in_date",
+        "check_in_time"
+      ],
+      "nameExplicit": false,
+      "name": "get_fit_now_check_in_pk",
+      "entityType": "pks",
+      "table": "get_fit_now_check_in"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "name": "drivers_license_pk",
+      "table": "drivers_license",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "name": "person_pk",
+      "table": "person",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "name": "crime_scene_report_pk",
+      "table": "crime_scene_report",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "name": "get_fit_now_member_pk",
+      "table": "get_fit_now_member",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "ssn"
+      ],
+      "nameExplicit": true,
+      "name": "income_pk",
+      "table": "income",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "user"
+      ],
+      "nameExplicit": true,
+      "name": "solution_pk",
+      "table": "solution",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        {
+          "value": "person_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "interview_person_id_key",
+      "entityType": "indexes",
+      "table": "interview"
+    }
+  ],
+  "renames": []
+}
