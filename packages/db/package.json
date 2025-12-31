@@ -21,14 +21,14 @@
     "@04-sql-murder-mystery-drizzle/env": "workspace:*",
     "@libsql/client": "0.15.15",
     "dotenv": "catalog:",
-    "drizzle-orm": "^0.45.1",
+    "drizzle-orm": "1.0.0-beta.7-bb3aaf1",
     "drizzle-zod": "^0.8.3",
     "libsql": "0.5.22",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@04-sql-murder-mystery-drizzle/config": "workspace:*",
-    "drizzle-kit": "^0.31.8",
+    "drizzle-kit": "1.0.0-beta.7-bb3aaf1",
     "typescript": "catalog:"
   }
 }
