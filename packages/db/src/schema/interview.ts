@@ -10,7 +10,7 @@ export const interview = sqliteTable(
       .references(() => person.id),
     transcript: text(),
   },
-  (table) => [uniqueIndex("interview_person_id_key").on(table.personId)]
+  (table) => [uniqueIndex("interview_person_id_key").on(table.personId)],
 );
 
 export const interviewRelations = relations(interview, ({ one }) => ({

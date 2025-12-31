@@ -17,7 +17,7 @@ export const getFitNowCheckIn = sqliteTable(
       columns: [table.membershipId, table.checkInDate, table.checkInTime],
       name: "get_fit_now_check_in_membership_id_check_in_date_check_in_time_pk",
     }),
-  ]
+  ],
 );
 
 export const getFitNowCheckInRelations = relations(getFitNowCheckIn, ({ one }) => ({

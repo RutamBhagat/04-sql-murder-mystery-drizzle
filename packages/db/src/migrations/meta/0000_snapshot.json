@@ -130,12 +130,8 @@
           "name": "person_license_id_drivers_license_id_fk",
           "tableFrom": "person",
           "tableTo": "drivers_license",
-          "columnsFrom": [
-            "license_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["license_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -143,12 +139,8 @@
           "name": "person_ssn_income_ssn_fk",
           "tableFrom": "person",
           "tableTo": "income",
-          "columnsFrom": [
-            "ssn"
-          ],
-          "columnsTo": [
-            "ssn"
-          ],
+          "columnsFrom": ["ssn"],
+          "columnsTo": ["ssn"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -235,11 +227,7 @@
       },
       "compositePrimaryKeys": {
         "facebook_event_checkin_person_id_event_id_date_pk": {
-          "columns": [
-            "person_id",
-            "event_id",
-            "date"
-          ],
+          "columns": ["person_id", "event_id", "date"],
           "name": "facebook_event_checkin_person_id_event_id_date_pk"
         }
       },
@@ -249,12 +237,8 @@
           "name": "facebook_event_checkin_person_id_person_id_fk",
           "tableFrom": "facebook_event_checkin",
           "tableTo": "person",
-          "columnsFrom": [
-            "person_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["person_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -296,11 +280,7 @@
       },
       "compositePrimaryKeys": {
         "get_fit_now_check_in_membership_id_check_in_date_check_in_time_pk": {
-          "columns": [
-            "membership_id",
-            "check_in_date",
-            "check_in_time"
-          ],
+          "columns": ["membership_id", "check_in_date", "check_in_time"],
           "name": "get_fit_now_check_in_membership_id_check_in_date_check_in_time_pk"
         }
       },
@@ -310,12 +290,8 @@
           "name": "get_fit_now_check_in_membership_id_get_fit_now_member_id_fk",
           "tableFrom": "get_fit_now_check_in",
           "tableTo": "get_fit_now_member",
-          "columnsFrom": [
-            "membership_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["membership_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -369,12 +345,8 @@
           "name": "get_fit_now_member_person_id_person_id_fk",
           "tableFrom": "get_fit_now_member",
           "tableTo": "person",
-          "columnsFrom": [
-            "person_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["person_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -428,9 +400,7 @@
       "indexes": {
         "interview_person_id_key": {
           "name": "interview_person_id_key",
-          "columns": [
-            "person_id"
-          ],
+          "columns": ["person_id"],
           "isUnique": true
         }
       },
@@ -439,12 +409,8 @@
           "name": "interview_person_id_person_id_fk",
           "tableFrom": "interview",
           "tableTo": "person",
-          "columnsFrom": [
-            "person_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["person_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }

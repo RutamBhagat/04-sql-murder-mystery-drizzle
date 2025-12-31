@@ -17,7 +17,7 @@ export const facebookEventCheckin = sqliteTable(
       columns: [table.personId, table.eventId, table.date],
       name: "facebook_event_checkin_person_id_event_id_date_pk",
     }),
-  ]
+  ],
 );
 
 export const facebookEventCheckinRelations = relations(facebookEventCheckin, ({ one }) => ({

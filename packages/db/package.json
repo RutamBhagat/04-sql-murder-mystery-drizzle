@@ -17,17 +17,17 @@
     "db:migrate": "drizzle-kit migrate",
     "db:pull": "drizzle-kit pull"
   },
-  "devDependencies": {
-    "drizzle-kit": "^0.31.8",
-    "typescript": "catalog:",
-    "@04-sql-murder-mystery-drizzle/config": "workspace:*"
-  },
   "dependencies": {
-    "drizzle-orm": "^0.45.1",
+    "@04-sql-murder-mystery-drizzle/env": "workspace:*",
     "@libsql/client": "0.15.15",
-    "libsql": "0.5.22",
     "dotenv": "catalog:",
-    "zod": "catalog:",
-    "@04-sql-murder-mystery-drizzle/env": "workspace:*"
+    "drizzle-orm": "^0.45.1",
+    "libsql": "0.5.22",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@04-sql-murder-mystery-drizzle/config": "workspace:*",
+    "drizzle-kit": "^0.31.8",
+    "typescript": "catalog:"
   }
 }
