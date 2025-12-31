@@ -27,22 +27,30 @@ app.get(
   "/report",
   zValidator(
     "query",
-    z.object({
-      date: z.coerce.number().optional(),
-      type: z.string().optional(),
-      city: z.string().optional(),
-    })
+    z
+      .object({
+        id: z.coerce.number().optional(),
+        date: z.coerce.number().optional(),
+        type: z.string().optional(),
+        description: z.string().optional(),
+        city: z.string().optional(),
+      })
+      .refine((obj) => Object.values(obj).some((v) => v !== undefined), {
+        message: "Report must include at least one field",
+      })
   ),
   async (c) => {
-    const { date, type, city } = c.req.valid("query");
-    // const mystery = await prisma.crime_scene_report.findMany({
-    //   where: {
-    //     date,
-    //     type,
-    //     city,
-    //   },
-    // });
-    const mystery = await db.query.
+    const { id, date, type, description, city } = c.req.valid("query");
+    const mystery = await db.query.crimeSceneReport.findMany({
+      where: (table, { eq, and }) =>
+        and(
+          !!id ? eq(table.id, id) : undefined,
+          !!date ? eq(table.date, date) : undefined,
+          !!type ? eq(table.type, type) : undefined,
+          !!description ? eq(table.description, description) : undefined,
+          !!city ? eq(table.city, city) : undefined
+        ),
+    });
     return c.json(mystery);
   }
 );
