@@ -42,20 +42,19 @@ app.get(
   async (c) => {
     const { id, date, type, description, city } = c.req.valid("query");
     const mystery = await db.query.crimeSceneReport.findMany({
-      where: (table, { eq, and }) =>
-        and(
-          id ? eq(table.id, id) : undefined,
-          date ? eq(table.date, date) : undefined,
-          type ? eq(table.type, type) : undefined,
-          description ? eq(table.description, description) : undefined,
-          city ? eq(table.city, city) : undefined
-        ),
+      where: {
+        id: id,
+        date: date,
+        type: type,
+        description: description,
+        city: city,
+      },
     });
     return c.json(mystery);
   }
 );
 
-const WitnessSchema = z
+const PersonSchema = z
   .array(
     z
       .object({
@@ -64,7 +63,6 @@ const WitnessSchema = z
         license_id: z.coerce.number().optional(),
         address_number: z.coerce.number().optional(),
         address_street_name: z.string().optional(),
-        ssn: z.string().optional(),
       })
       .refine((obj) => Object.values(obj).some((v) => v !== undefined), {
         message: "Witness must include at least one field",
@@ -72,43 +70,35 @@ const WitnessSchema = z
   )
   .nonempty("At least one witness is required");
 
-app.post("/witness", zValidator("json", WitnessSchema), async (c) => {
+app.post("/person", zValidator("json", PersonSchema), async (c) => {
   const data = c.req.valid("json");
   const witnesses = await Promise.all(
-    data.map((witness) => {
+    data.map((person) => {
       return db.query.person.findFirst({
-        where: (table, { eq, like, and }) =>
-          and(
-            witness.id ? eq(table.id, witness.id) : undefined,
-            witness.name ? like(table.name, `%${witness.name}%`) : undefined,
-            witness.license_id
-              ? eq(table.licenseId, witness.license_id)
-              : undefined,
-            witness.address_number
-              ? eq(table.addressNumber, witness.address_number)
-              : undefined,
-            witness.address_street_name
-              ? like(
-                  table.addressStreetName,
-                  `%${witness.address_street_name}%`
-                )
-              : undefined,
-            witness.ssn ? eq(table.ssn, witness.ssn) : undefined
-          ),
+        where: {
+          id: person.id,
+          name: person.name ? { like: `%${person.name}%` } : undefined,
+          licenseId: person.license_id,
+          addressNumber: person.address_number,
+          addressStreetName: person.address_street_name
+            ? { like: `%${person.address_street_name}%` }
+            : undefined,
+        },
         with: {
-          interviews: true,
-          getFitNowMembers: {
+          interview: true,
+          getFitNowMember: {
             with: {
               getFitNowCheckIns: true,
             },
           },
         },
-        orderBy: (table, { desc }) => desc(table.addressNumber),
+        orderBy: {
+          addressNumber: "desc",
+        },
       });
     })
   );
-  const filteredWitnesses = witnesses.filter((witness) => !!witness);
-  return c.json(filteredWitnesses);
+  return c.json(witnesses);
 });
 
 app.get(
@@ -133,47 +123,42 @@ app.get(
       check_out_time,
       plate_number,
     } = c.req.valid("query");
-    // const gym = await prisma.get_fit_now_check_in.findMany({
-    //   where: {
-    //     check_in_date,
-    //     check_in_time: {
-    //       lte: check_out_time,
-    //     },
-    //     check_out_time: {
-    //       gte: check_in_time,
-    //     },
-    //   },
-    //   include: {
-    //     get_fit_now_member: {
-    //       include: {
-    //         person: true,
-    //       },
-    //     },
-    //   },
-    // });
-
     const gym = await db.query.getFitNowCheckIn.findMany({
-      where: (table, { eq, and, lte, gte, like }) =>
-        and(
-          membership_id
-            ? like(table.membershipId, `${membership_id}%`)
+      where: {
+        membershipId: membership_id ? { like: `${membership_id}%` } : undefined,
+        checkInDate: check_in_date,
+        checkInTime: {
+          lte: check_out_time,
+        },
+        checkOutTime: {
+          gte: check_in_time,
+        },
+        getFitNowMember: {
+          membershipStatus: membership_status
+            ? { like: `%${membership_status}%` }
             : undefined,
-          eq(table.checkInDate, check_in_date),
-          lte(table.checkInTime, check_out_time),
-          gte(table.checkOutTime, check_in_time)
-        ),
+          person: {
+            driversLicense: {
+              plateNumber: plate_number
+                ? { like: `%${plate_number}%` }
+                : undefined,
+            },
+          },
+        },
+      },
       with: {
         getFitNowMember: {
           with: {
-            person: true,
+            person: {
+              with: {
+                driversLicense: true,
+              },
+            },
           },
         },
       },
     });
-    const filtered = gym.filter(
-      (row) => row.getFitNowMember?.membershipStatus === "gold"
-    );
-    return c.json(filtered);
+    return c.json(gym);
   }
 );
 
