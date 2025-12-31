@@ -8,21 +8,6 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.person.id,
     }),
   },
-  interview: {
-    person: r.one.person({
-      from: r.interview.personId,
-      to: r.person.id,
-    }),
-  },
-  driversLicense: {
-    incomes: r.many.income({
-      from: r.driversLicense.id.through(r.person.licenseId),
-      to: r.income.ssn.through(r.person.ssn),
-    }),
-  },
-  income: {
-    driversLicenses: r.many.driversLicense(),
-  },
   getFitNowCheckIn: {
     getFitNowMember: r.one.getFitNowMember({
       from: r.getFitNowCheckIn.membershipId,
@@ -30,15 +15,47 @@ export const relations = defineRelations(schema, (r) => ({
     }),
   },
   getFitNowMember: {
-    getFitNowCheckIns: r.many.getFitNowCheckIn(),
     person: r.one.person({
       from: r.getFitNowMember.personId,
       to: r.person.id,
     }),
+    getFitNowCheckIns: r.many.getFitNowCheckIn(),
+  },
+  interview: {
+    person: r.one.person({
+      from: r.interview.personId,
+      to: r.person.id,
+    }),
+  },
+  income: {
+    person: r.one.person({
+      from: r.income.ssn,
+      to: r.person.ssn,
+    }),
+  },
+  driversLicense: {
+    person: r.one.person({
+      from: r.driversLicense.id,
+      to: r.person.licenseId,
+    }),
   },
   person: {
+    income: r.one.income({
+      from: r.person.ssn,
+      to: r.income.ssn,
+    }),
+    driversLicense: r.one.driversLicense({
+      from: r.person.licenseId,
+      to: r.driversLicense.id,
+    }),
+    interview: r.one.interview({
+      from: r.person.id,
+      to: r.interview.personId,
+    }),
+    getFitNowMember: r.one.getFitNowMember({
+      from: r.person.id,
+      to: r.getFitNowMember.personId,
+    }),
     facebookEventCheckins: r.many.facebookEventCheckin(),
-    getFitNowMembers: r.many.getFitNowMember(),
-    interviews: r.many.interview(),
   },
 }));

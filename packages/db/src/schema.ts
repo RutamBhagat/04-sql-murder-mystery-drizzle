@@ -22,10 +22,10 @@ export const driversLicense = sqliteTable("drivers_license", {
 export const person = sqliteTable("person", {
   id: integer().primaryKey(),
   name: text(),
-  licenseId: integer("license_id").references(() => driversLicense.id),
+  licenseId: integer("license_id").unique(),
   addressNumber: integer("address_number"),
   addressStreetName: text("address_street_name"),
-  ssn: customType({ dataType: () => "CHAR" })().references(() => income.ssn),
+  ssn: customType({ dataType: () => "CHAR" })().unique(),
 });
 
 export const crimeSceneReport = sqliteTable("crime_scene_report", {
@@ -74,7 +74,7 @@ export const getFitNowCheckIn = sqliteTable(
 
 export const getFitNowMember = sqliteTable("get_fit_now_member", {
   id: text().primaryKey(),
-  personId: integer("person_id").references(() => person.id),
+  personId: integer("person_id").unique().references(() => person.id),
   name: text(),
   membershipStartDate: integer("membership_start_date"),
   membershipStatus: text("membership_status"),
